@@ -1,3 +1,3 @@
 package com.nexum.unilab.domain.model;
 
-public enum EstadoUnidad { DISPONIBLE, PRESTADO, EN_MANTENIMIENTO }
+public enum EstadoUnidad { ACTIVA, FUERA_DE_SERVICIO }
