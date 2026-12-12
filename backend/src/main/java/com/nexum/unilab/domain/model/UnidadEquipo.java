@@ -1,3 +1,3 @@
 package com.nexum.unilab.domain.model;
 
-public record UnidadEquipo(Long id, Long equipoId, String codigo, EstadoUnidad estado) {}
+public record UnidadEquipo(Long id, String codigo, String nombre, String descripcion, EstadoUnidad estado) {}

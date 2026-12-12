@@ -1,6 +1,5 @@
 package com.nexum.unilab.domain.model;
 
-import java.time.LocalDate;
-import java.util.List;
+import java.time.LocalDateTime;
 
-public record Solicitud(Long id, Long usuarioId, List<Long> unidadIds, LocalDate fechaInicio, LocalDate fechaFin, EstadoSolicitud estado) {}
+public record Solicitud(Long id, Long unidadId, Long solicitanteId, LocalDateTime inicio, LocalDateTime fin, String motivo, EstadoSolicitud estado) {}
