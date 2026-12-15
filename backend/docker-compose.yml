@@ -1,0 +1,33 @@
+﻿# PostgreSQL 16 para desarrollo (puerto 5432) y para pruebas aisladas (puerto 5433).
+# Las contraseÃ±as se leen del archivo .env (que NO se sube a GitHub). Ver .env.example.
+services:
+  db:
+    image: postgres:16
+    container_name: nexum-db
+    environment:
+      POSTGRES_DB: nexum
+      POSTGRES_USER: ${DB_USER:-nexum}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - "${DB_PORT:-5432}:5432"   # cambiar DB_PORT en .env si el 5432 ya esta ocupado
+    volumes:
+      - nexum-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-nexum} -d nexum"]
+      interval: 5s
+      retries: 10
+
+  db-test:
+    image: postgres:16
+    container_name: nexum-db-test
+    environment:
+      POSTGRES_DB: nexum_test
+      POSTGRES_USER: ${TEST_DB_USER:-nexum_test}
+      POSTGRES_PASSWORD: ${TEST_DB_PASSWORD}
+    ports:
+      - "5433:5432"
+    tmpfs:
+      - /var/lib/postgresql/data   # se borra al apagarse: pruebas siempre limpias
+
+volumes:
+  nexum-data:
