@@ -1,5 +1,5 @@
-﻿# PostgreSQL 16 para desarrollo (puerto 5432) y para pruebas aisladas (puerto 5433).
-# Las contraseÃ±as se leen del archivo .env (que NO se sube a GitHub). Ver .env.example.
+# PostgreSQL 16 para desarrollo (puerto 5432) y para pruebas aisladas (puerto 5433).
+# Las contraseñas se leen del archivo .env (que NO se sube a GitHub). Ver .env.example.
 services:
   db:
     image: postgres:16
@@ -9,7 +9,7 @@ services:
       POSTGRES_USER: ${DB_USER:-nexum}
       POSTGRES_PASSWORD: ${DB_PASSWORD}
     ports:
-      - "${DB_PORT:-5432}:5432"   # cambiar DB_PORT en .env si el 5432 ya esta ocupado
+      - "${DB_PORT:-5432}:5432"
     volumes:
       - nexum-data:/var/lib/postgresql/data
     healthcheck:
