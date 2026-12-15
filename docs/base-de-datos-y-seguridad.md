@@ -145,17 +145,37 @@ export async function logout() {
 }
 ```
 
-### Permisos configurados (contrato con Mike)
+### Endpoints de solicitudes (`SolicitudesController`)
+
+El solicitante **siempre** se toma de la sesión (`SesionActual`); si el cliente envía un `solicitanteId`, se ignora.
+
+| Método | Ruta | Rol | Respuesta |
+|---|---|---|---|
+| POST | `/api/solicitudes` | SOLICITANTE | cuerpo `{"unidadId", "inicio", "fin", "motivo"}` (fechas `2030-01-07T08:00`) → 201 |
+| GET | `/api/solicitudes/mias?estado=` | SOLICITANTE | sus solicitudes, filtro opcional por estado |
+| PATCH | `/api/solicitudes/{id}/cancelar` | SOLICITANTE | solo la propia; si es ajena → 404 |
+| GET | `/api/solicitudes/{id}` | ambos | el solicitante solo ve la suya (ajena → 404) |
+| GET | `/api/solicitudes?estado=&unidadId=` | LABORATORISTA | todas, con filtros opcionales |
+| PATCH | `/api/solicitudes/{id}/aprobar` · `rechazar` · `entregar` · `devolver` | LABORATORISTA | solicitud actualizada |
+
+Errores (`ManejadorErrores`): 400 datos inválidos · 404 no existe · 409 transición inválida, horario cruzado, unidad fuera de servicio o préstamo vencido. Todos con `{"mensaje": "..."}`.
+
+### Permisos por rol (`SeguridadConfig`)
 
 | Ruta | Rol |
 |---|---|
 | `GET /api/unidades/**` | cualquier usuario con sesión |
 | `POST/PUT/PATCH/DELETE /api/unidades/**` | LABORATORISTA |
-| `POST /api/solicitudes` | SOLICITANTE |
-| `/api/solicitudes/mias` | SOLICITANTE |
-| `/api/solicitudes/{id}/cancelar` | SOLICITANTE (el caso de uso verifica que sea el dueño) |
-| `/api/solicitudes/{id}/aprobar`, `rechazar`, `entregar`, `devolver` | LABORATORISTA |
-| `GET /api/solicitudes` (todas) | LABORATORISTA |
+| `POST /api/solicitudes`, `/api/solicitudes/mias`, `/api/solicitudes/{id}/cancelar` | SOLICITANTE |
+| `GET /api/solicitudes`, `/api/solicitudes/{id}/aprobar`, `rechazar`, `entregar`, `devolver` | LABORATORISTA |
 | cualquier otra ruta | sesión iniciada |
 
-Las rutas de solicitudes son la propuesta para el controlador que falta. Si Mike usa otras, se ajustan en `SeguridadConfig`. Para fijar el solicitante, su controlador debe inyectar `SesionActual` y llamar a `usuarioId()`.
+## 5. Pruebas por nivel
+
+| Nivel | Clase | Qué demuestra |
+|---|---|---|
+| Core | `ReglasSolicitudTest`, `TransicionesSolicitudTest` (Mike) | Reglas puras sin framework ni base de datos |
+| Casos de uso | `GestionSolicitudesTest`, `GestionUnidadesTest` (Mike), `ConsultaSolicitudesTest` | Con repositorios falsos en memoria |
+| Adaptadores | `PersistenciaPostgresTest` | JPA, esquema y restricciones contra PostgreSQL de prueba |
+| Seguridad integrada | `SeguridadTest` | Login/logout reales, BCrypt, sesión, CSRF (sin token, token inválido, renovación tras login) y roles |
+| Web + smoke | `SolicitudesApiTest` | `GET /api/health` y ciclo reserva → aprobación → entrega → devolución por HTTP con PostgreSQL; 401, 403 y aislamiento entre solicitantes |
