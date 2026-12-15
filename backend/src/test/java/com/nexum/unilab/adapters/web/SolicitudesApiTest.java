@@ -209,4 +209,42 @@ class SolicitudesApiTest {
                 .andExpect(status().isConflict())
                 .andExpect(jsonPath("$.mensaje").value("El horario se cruza con otra reserva"));
     }
+    // ---------- FR-03: FILTROS DEL LABORATORISTA ----------
+
+    @Test
+    void laboratoristaFiltraPorSolicitanteYRangoDeFechas() throws Exception {
+        MockHttpSession lab = login("luis.lab");
+        MockHttpSession ana = login("ana.sol");
+        MockHttpSession carlos = login("carlos.sol");
+        long unidad = crearUnidad(lab, "LAP-F1");
+        long otraUnidad = crearUnidad(lab, "LAP-F2");
+        crearSolicitud(ana, unidad, 1, 3);        // Ana, 09:00-11:00
+        crearSolicitud(ana, otraUnidad, 24, 26);  // Ana, al día siguiente
+        crearSolicitud(carlos, unidad, 4, 6);     // Carlos, 12:00-14:00
+        Long carlosId = usuarios.findByUsername("carlos.sol").orElseThrow().getId();
+
+        mvc.perform(get("/api/solicitudes").session(lab).param("solicitanteId", anaId.toString()))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.length()").value(2));
+        mvc.perform(get("/api/solicitudes").session(lab).param("solicitanteId", carlosId.toString()))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.length()").value(1));
+
+        // Solo el primer día: las dos del lunes
+        mvc.perform(get("/api/solicitudes").session(lab)
+                        .param("desde", AHORA.toString())
+                        .param("hasta", AHORA.plusDays(1).toString()))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.length()").value(2));
+
+        // Combinado: Ana, solo el primer día
+        mvc.perform(get("/api/solicitudes").session(lab)
+                        .param("solicitanteId", anaId.toString())
+                        .param("desde", AHORA.toString())
+                        .param("hasta", AHORA.plusDays(1).toString()))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.length()").value(1));
+
+        // Rango al revés: 400
+        mvc.perform(get("/api/solicitudes").session(lab)
+                        .param("desde", AHORA.plusDays(1).toString())
+                        .param("hasta", AHORA.toString()))
+                .andExpect(status().isBadRequest());
+    }
 }

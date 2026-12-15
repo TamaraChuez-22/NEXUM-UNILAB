@@ -152,11 +152,15 @@ El solicitante **siempre** se toma de la sesión (`SesionActual`); si el cliente
 | Método | Ruta | Rol | Respuesta |
 |---|---|---|---|
 | POST | `/api/solicitudes` | SOLICITANTE | cuerpo `{"unidadId", "inicio", "fin", "motivo"}` (fechas `2030-01-07T08:00`) → 201 |
-| GET | `/api/solicitudes/mias?estado=` | SOLICITANTE | sus solicitudes, filtro opcional por estado |
+| GET | `/api/solicitudes/mias?estado=&desde=&hasta=` | SOLICITANTE | sus solicitudes, filtros opcionales por estado y rango de fechas |
 | PATCH | `/api/solicitudes/{id}/cancelar` | SOLICITANTE | solo la propia; si es ajena → 404 |
 | GET | `/api/solicitudes/{id}` | ambos | el solicitante solo ve la suya (ajena → 404) |
-| GET | `/api/solicitudes?estado=&unidadId=` | LABORATORISTA | todas, con filtros opcionales |
+| GET | `/api/solicitudes?estado=&unidadId=&solicitanteId=&desde=&hasta=` | LABORATORISTA | todas, con filtros opcionales (FR-03) |
 | PATCH | `/api/solicitudes/{id}/aprobar` · `rechazar` · `entregar` · `devolver` | LABORATORISTA | solicitud actualizada |
+
+Filtros de fechas: formato `2030-01-07T08:00`. Devuelven las solicitudes cuyo periodo toca el rango `[desde, hasta)`. Si `desde >= hasta` → 400.
+
+**Transacciones (NFR-07):** cada operación que cambia estado (crear, aprobar, rechazar, cancelar, entregar, devolver) se ejecuta en **una sola transacción** desde el controlador (shell imperativo). El cambio de estado y su registro en `historial_estados` se confirman juntos o se deshacen juntos. El dominio de Mike no depende de Spring.
 
 Errores (`ManejadorErrores`): 400 datos inválidos · 404 no existe · 409 transición inválida, horario cruzado, unidad fuera de servicio o préstamo vencido. Todos con `{"mensaje": "..."}`.
 
@@ -178,4 +182,5 @@ Errores (`ManejadorErrores`): 400 datos inválidos · 404 no existe · 409 trans
 | Casos de uso | `GestionSolicitudesTest`, `GestionUnidadesTest` (Mike), `ConsultaSolicitudesTest` | Con repositorios falsos en memoria |
 | Adaptadores | `PersistenciaPostgresTest` | JPA, esquema y restricciones contra PostgreSQL de prueba |
 | Seguridad integrada | `SeguridadTest` | Login/logout reales, BCrypt, sesión, CSRF (sin token, token inválido, renovación tras login) y roles |
-| Web + smoke | `SolicitudesApiTest` | `GET /api/health` y ciclo reserva → aprobación → entrega → devolución por HTTP con PostgreSQL; 401, 403 y aislamiento entre solicitantes |
+| Web + smoke | `SolicitudesApiTest` | `GET /api/health` y ciclo reserva → aprobación → entrega → devolución por HTTP con PostgreSQL; 401, 403, aislamiento entre solicitantes y filtros (FR-03) |
+| Transacciones | `TransaccionSolicitudesTest` | Si falla el historial, no queda la solicitud creada ni el estado cambiado (NFR-07) |
