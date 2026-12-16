@@ -1,0 +1,169 @@
+/* ==========================================================================
+   Button
+   Variantes: primary | secondary | ghost | danger
+   Tamaños:   sm | md | lg
+   Estados:   hover, active, foco (global en styles/index.css), disabled y
+              cargando (aria-busy).
+   Usa los tokens de styles/tokens.css.
+   ========================================================================== */
+
+.button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  box-sizing: border-box;
+  min-height: 2.5rem;
+  padding: 0 var(--space-4);
+  border: var(--border-width) solid transparent;
+  border-radius: var(--radius-md);
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  line-height: 1;
+  letter-spacing: var(--tracking-normal);
+  white-space: nowrap;
+  text-decoration: none;
+  user-select: none;
+  cursor: pointer;
+  transition:
+    background-color var(--transition-base),
+    border-color var(--transition-base),
+    box-shadow var(--transition-base),
+    color var(--transition-base),
+    filter var(--transition-base),
+    transform var(--transition-fast);
+}
+
+/* ---------- Tamaños ---------- */
+.sm {
+  min-height: 2rem;
+  padding: 0 var(--space-3);
+  font-size: var(--text-xs);
+  border-radius: var(--radius-sm);
+}
+
+.md {
+  min-height: 2.5rem;
+  padding: 0 var(--space-4);
+  font-size: var(--text-sm);
+}
+
+.lg {
+  min-height: 3rem;
+  padding: 0 var(--space-6);
+  font-size: var(--text-base);
+  border-radius: var(--radius-lg);
+}
+
+/* En pantallas táctiles, el área de toque nunca baja de 44 px. */
+@media (pointer: coarse) {
+  .button {
+    min-height: var(--touch-target-min);
+  }
+}
+
+/* ---------- Variante: primary ---------- */
+.primary {
+  background-image: var(--accent-gradient);
+  color: var(--text-on-accent);
+  box-shadow: var(--shadow-inset-top), var(--shadow-sm);
+}
+
+.primary:hover:not(:disabled):not([aria-disabled='true']) {
+  filter: brightness(1.1);
+  box-shadow: var(--shadow-inset-top), var(--shadow-glow);
+}
+
+/* ---------- Variante: secondary (cristal) ---------- */
+.secondary {
+  background-color: var(--glass);
+  border-color: var(--border-strong);
+  color: var(--text-1);
+  -webkit-backdrop-filter: var(--blur-md);
+  backdrop-filter: var(--blur-md);
+  box-shadow: var(--shadow-inset-top);
+}
+
+.secondary:hover:not(:disabled):not([aria-disabled='true']) {
+  background-color: var(--surface-hover);
+  border-color: var(--accent);
+}
+
+/* ---------- Variante: ghost ---------- */
+.ghost {
+  background-color: transparent;
+  color: var(--text-2);
+}
+
+.ghost:hover:not(:disabled):not([aria-disabled='true']) {
+  background-color: var(--surface-hover);
+  color: var(--text-1);
+}
+
+/* ---------- Variante: danger ---------- */
+.danger {
+  background-color: var(--danger-soft);
+  /* Borde: --danger al 35 % de opacidad (el token no tiene versión translúcida). */
+  border-color: rgba(248, 113, 113, 0.35);
+  color: var(--danger);
+}
+
+.danger:hover:not(:disabled):not([aria-disabled='true']) {
+  background-color: rgba(248, 113, 113, 0.24);
+  border-color: var(--danger);
+}
+
+/* ---------- Estado: pulsado ---------- */
+.button:active:not(:disabled):not([aria-disabled='true']) {
+  transform: translateY(1px) scale(0.985);
+}
+
+/* ---------- Estado: deshabilitado ----------
+   El botón cargando también lleva aria-disabled, pero NO debe verse apagado:
+   tiene que verse activo y trabajando. Por eso se excluye con aria-busy. */
+.button:disabled,
+.button[aria-disabled='true']:not([aria-busy='true']) {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* ---------- Estado: cargando ----------
+   El botón conserva su tamaño, su color y su foco; solo cambia el cursor.
+   Los efectos de hover y de pulsado ya se excluyen arriba por aria-disabled. */
+.button[aria-busy='true'] {
+  cursor: progress;
+}
+
+/* ---------- Modificadores ---------- */
+.fullWidth {
+  display: flex;
+  width: 100%;
+}
+
+/* Botón cuadrado que solo contiene un icono. */
+.iconOnly {
+  width: 2.5rem;
+  padding: 0;
+}
+
+.iconOnly.sm {
+  width: 2rem;
+}
+
+.iconOnly.lg {
+  width: 3rem;
+}
+
+@media (pointer: coarse) {
+  .iconOnly {
+    width: var(--touch-target-min);
+  }
+}
+
+/* Iconos de Lucide: no se encogen y heredan el color del botón. */
+.icon {
+  flex-shrink: 0;
+}

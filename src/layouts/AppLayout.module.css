@@ -1,0 +1,183 @@
+/* ==========================================================================
+   AppLayout — marco de las páginas con sesión (cabecera + contenido)
+   Los valores tras la coma en var(--token, valor) son respaldos.
+   ========================================================================== */
+
+.layout {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+/* ---------- Enlace "Saltar al contenido" ---------- */
+.skipLink {
+  position: fixed;
+  top: var(--space-3);
+  left: var(--space-3);
+  z-index: var(--z-toast);
+  padding: var(--space-3) var(--space-4);
+  background-color: var(--bg-2);
+  color: var(--text-1);
+  border: 1px solid var(--accent, #22d3ee);
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  text-decoration: none;
+  transform: translateY(-250%);
+  transition: transform var(--transition-base);
+}
+
+.skipLink:focus {
+  transform: translateY(0);
+}
+
+/* ---------- Cabecera ---------- */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky, 100);
+  background-color: var(--glass-strong, rgba(11, 20, 34, 0.85));
+  border-bottom: 1px solid var(--border, rgba(120, 180, 255, 0.14));
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+.headerInner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-6);
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--content-max-width);
+  margin-inline: auto;
+  padding: var(--space-3) var(--space-4);
+}
+
+/* ---------- Navegación ---------- */
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  order: 3;
+  width: 100%;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-target-min, 2.75rem);
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-md);
+  color: var(--text-2, #8fa3bf);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium, 500);
+  text-decoration: none;
+  transition:
+    color var(--transition-base),
+    background-color var(--transition-base);
+}
+
+.link:hover {
+  color: var(--text-1);
+  background-color: var(--surface-hover, rgba(120, 180, 255, 0.08));
+}
+
+.linkActive {
+  color: var(--accent, #22d3ee);
+  background-color: var(--accent-soft, rgba(34, 211, 238, 0.12));
+}
+
+/* ---------- Usuario y cierre de sesión ---------- */
+.user {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-left: auto;
+}
+
+.userInfo {
+  display: none;
+  flex-direction: column;
+  align-items: flex-end;
+  line-height: 1.25;
+}
+
+.userName {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--text-1);
+}
+
+.userRole {
+  font-size: var(--text-xs, 0.75rem);
+  color: var(--text-2, #8fa3bf);
+}
+
+.error {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  padding: 0 var(--space-4) var(--space-3);
+  font-size: var(--text-sm);
+  color: var(--danger, #f87171);
+}
+
+/* ---------- Contenido ---------- */
+.main {
+  flex: 1;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--content-max-width);
+  margin-inline: auto;
+  padding: var(--space-6) var(--space-4);
+}
+
+.main:focus {
+  outline: none;
+}
+
+@media (min-width: 640px) {
+  .userInfo {
+    display: flex;
+  }
+
+  .main {
+    padding: var(--space-8) var(--space-6);
+  }
+}
+
+@media (min-width: 768px) {
+  .nav {
+    flex: 1;
+    order: 0;
+    width: auto;
+  }
+}
+
+@media (min-width: 1024px) {
+  .headerInner {
+    padding-inline: var(--space-8);
+  }
+
+  .main {
+    padding: var(--space-10) var(--space-8);
+  }
+}
+
+/* ---------- Colores forzados (alto contraste de Windows) ---------- */
+@media (forced-colors: active) {
+  .header {
+    border-bottom: 1px solid CanvasText;
+    background-color: Canvas;
+  }
+
+  .linkActive {
+    border: 1px solid Highlight;
+  }
+}

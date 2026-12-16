@@ -1,0 +1,106 @@
+/* ==========================================================================
+   WelcomePage — pantalla de bienvenida (ruta pública)
+   El fondo lo dibuja PublicLayout; aquí solo se define la tarjeta de contenido.
+   Los valores tras la coma en var(--token, valor) son respaldos por si algún
+   token no existiera con ese nombre exacto en tokens.css.
+   ========================================================================== */
+
+.page {
+  display: flex;
+  width: 100%;
+  justify-content: center;
+}
+
+/* ---------- Tarjeta de cristal ---------- */
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-6);
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 36rem;
+  padding: var(--space-8) var(--space-6);
+  text-align: center;
+  background-color: var(--glass, rgba(17, 28, 46, 0.55));
+  border: var(--border-line, 1px solid rgba(120, 180, 255, 0.14));
+  border-radius: var(--radius-xl, 1.25rem);
+  box-shadow: var(--shadow-lg, 0 24px 60px rgba(0, 0, 0, 0.45));
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  animation: enter var(--duration-slow, 600ms) var(--ease-out, ease-out) both;
+}
+
+/* ---------- Texto ---------- */
+.copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 1.2rem + 2.6vw, 2.75rem);
+  font-weight: var(--weight-semibold);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--text-1);
+  text-wrap: balance;
+}
+
+.description {
+  margin: 0;
+  font-size: var(--text-base, 1rem);
+  line-height: 1.6;
+  color: var(--text-2, #8fa3bf);
+  text-wrap: pretty;
+}
+
+/* ---------- Acción ---------- */
+.actions {
+  width: 100%;
+  max-width: 20rem;
+}
+
+/* ---------- Entrada suave ---------- */
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- Tablet y escritorio ---------- */
+@media (min-width: 640px) {
+  .card {
+    gap: var(--space-8);
+    padding: var(--space-12, 3rem) var(--space-10);
+  }
+}
+
+/* ---------- Sin movimiento ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    animation: none;
+  }
+}
+
+/* ---------- Si el navegador no soporta blur, fondo más opaco ---------- */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .card {
+    background-color: var(--bg-2);
+  }
+}
+
+/* ---------- Colores forzados (alto contraste de Windows) ---------- */
+@media (forced-colors: active) {
+  .card {
+    border: 1px solid CanvasText;
+    background-color: Canvas;
+  }
+}

@@ -1,0 +1,190 @@
+/* ==========================================================================
+   NEXUM UNILAB — Design tokens
+   Dirección visual: Dark Cinematic + Premium SaaS
+   Este archivo solo define variables. No contiene reglas de estilo.
+   ========================================================================== */
+
+:root {
+  color-scheme: dark;
+
+  /* ---------- Colores base (aprobados) ---------- */
+  --bg-0: #060b14;
+  --bg-1: #0b1422;
+  --bg-2: #111c2e;
+  --glass: rgba(17, 28, 46, 0.55);
+  --border: rgba(120, 180, 255, 0.14);
+  --accent: #22d3ee;
+  --accent-2: #3b82f6;
+  --text-1: #e6eef8;
+  --text-2: #8fa3bf;
+
+  /* ---------- Colores semánticos (aprobados) ---------- */
+  --ok: #34d399;
+  --warn: #fbbf24;
+  --danger: #f87171;
+  --info: #60a5fa;
+
+  /* ---------- Derivados de superficie y borde ---------- */
+  --glass-strong: rgba(17, 28, 46, 0.78);
+  --glass-soft: rgba(17, 28, 46, 0.32);
+  --surface-hover: rgba(120, 180, 255, 0.08);
+  --surface-active: rgba(120, 180, 255, 0.14);
+  --border-strong: rgba(120, 180, 255, 0.28);
+  --overlay-scrim: rgba(6, 11, 20, 0.72);
+
+  /* ---------- Derivados del acento ---------- */
+  --accent-soft: rgba(34, 211, 238, 0.12);
+  --accent-glow: rgba(34, 211, 238, 0.35);
+  --accent-2-soft: rgba(59, 130, 246, 0.14);
+  --accent-gradient: linear-gradient(135deg, var(--accent), var(--accent-2));
+  --text-on-accent: #04121a;
+
+  /* ---------- Fondos semánticos (translúcidos) ---------- */
+  --ok-soft: rgba(52, 211, 153, 0.14);
+  --warn-soft: rgba(251, 191, 36, 0.14);
+  --danger-soft: rgba(248, 113, 113, 0.14);
+  --info-soft: rgba(96, 165, 250, 0.14);
+  --neutral-soft: rgba(143, 163, 191, 0.14);
+
+  /* ---------- Estados de solicitud ----------
+     Mapeo visual propuesto. Los nombres de estado reales
+     los define el backend; esto solo asigna color. */
+  --status-pendiente: var(--warn);
+  --status-pendiente-bg: var(--warn-soft);
+  --status-aprobada: var(--ok);
+  --status-aprobada-bg: var(--ok-soft);
+  --status-rechazada: var(--danger);
+  --status-rechazada-bg: var(--danger-soft);
+  --status-cancelada: var(--text-2);
+  --status-cancelada-bg: var(--neutral-soft);
+  --status-entregada: var(--info);
+  --status-entregada-bg: var(--info-soft);
+  --status-devuelta: var(--accent);
+  --status-devuelta-bg: var(--accent-soft);
+
+  /* ---------- Tipografía: familias ---------- */
+  --font-display: "Space Grotesk Variable", "Space Grotesk", "Segoe UI",
+    system-ui, sans-serif;
+  --font-sans: "Inter Variable", "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", "Cascadia Code",
+    Consolas, monospace;
+
+  /* ---------- Tipografía: tamaños ---------- */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+  --text-4xl: clamp(2rem, 1.4rem + 2.4vw, 3rem);
+  --text-hero: clamp(2.5rem, 1.6rem + 4vw, 4.5rem);
+
+  /* ---------- Tipografía: peso, interlineado, tracking ---------- */
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  --leading-tight: 1.15;
+  --leading-snug: 1.3;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.7;
+
+  --tracking-tight: -0.02em;
+  --tracking-normal: 0;
+  --tracking-wide: 0.06em;
+
+  /* ---------- Espaciado (base 4px) ---------- */
+  --space-0: 0;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+
+  /* ---------- Radios ---------- */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* ---------- Bordes ---------- */
+  --border-width: 1px;
+  --border-line: var(--border-width) solid var(--border);
+  --border-line-strong: var(--border-width) solid var(--border-strong);
+
+  /* ---------- Sombras ---------- */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 8px 24px -8px rgba(0, 0, 0, 0.55);
+  --shadow-lg: 0 24px 48px -16px rgba(0, 0, 0, 0.65);
+  --shadow-glow: 0 0 0 1px var(--accent-soft), 0 0 24px -4px var(--accent-glow);
+  --shadow-inset-top: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+
+  /* ---------- Efecto cristal ---------- */
+  --blur-sm: blur(8px);
+  --blur-md: blur(14px);
+  --blur-lg: blur(24px);
+
+  /* ---------- Foco (accesibilidad) ---------- */
+  --focus-ring: 0 0 0 2px var(--bg-0), 0 0 0 4px var(--accent);
+
+  /* ---------- Transiciones ---------- */
+  --duration-fast: 150ms;
+  --duration-base: 220ms;
+  --duration-slow: 400ms;
+  --duration-ambient: 12s;
+
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --transition-fast: var(--duration-fast) var(--ease-standard);
+  --transition-base: var(--duration-base) var(--ease-standard);
+  --transition-slow: var(--duration-slow) var(--ease-out);
+
+  /* ---------- Capas (z-index) ---------- */
+  --z-background: -1;
+  --z-base: 0;
+  --z-raised: 10;
+  --z-sticky: 100;
+  --z-sidebar: 200;
+  --z-overlay: 300;
+  --z-modal: 400;
+  --z-toast: 500;
+
+  /* ---------- Dimensiones de layout ---------- */
+  --sidebar-width: 17rem;
+  --sidebar-width-collapsed: 4.5rem;
+  --topbar-height: 4rem;
+  --content-max-width: 80rem;
+  --touch-target-min: 2.75rem;
+}
+
+/* ==========================================================================
+   Movimiento reducido: se neutralizan las duraciones a nivel de token,
+   así cualquier componente que las use respeta la preferencia del usuario.
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0.01ms;
+    --duration-base: 0.01ms;
+    --duration-slow: 0.01ms;
+    --duration-ambient: 0.01ms;
+  }
+}
+
+/* ==========================================================================
+   Nota sobre breakpoints: las variables CSS no funcionan dentro de
+   @media (...). Se usarán estos valores directamente al escribir media queries:
+     móvil: hasta 639px | tablet: 640px–1023px | escritorio: 1024px en adelante
+   ========================================================================== */

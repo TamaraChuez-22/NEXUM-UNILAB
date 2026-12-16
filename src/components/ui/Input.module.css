@@ -1,0 +1,193 @@
+/* ==========================================================================
+   Input
+   Estructura prevista (la construirá Input.tsx):
+
+   <div .field>
+     <label .label> Texto <span .required>*</span> </label>
+     <div .control [.invalid] [.disabled] [.hasStart] [.hasEnd]>
+       <span .iconStart> … </span>
+       <input .input />
+       <span .slotEnd> … </span>
+     </div>
+     <p .hint>   texto de ayuda
+     <p .error>  <svg .errorIcon/> mensaje de error
+   </div>
+
+   El borde, el fondo y el anillo de foco viven en .control (el contenedor),
+   no en el <input>, para que el icono y el slot final queden "dentro" del
+   campo. Usa los tokens de styles/tokens.css.
+   ========================================================================== */
+
+.field {
+  --field-radius: var(--radius-md);
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: 100%;
+}
+
+/* ---------- Etiqueta ---------- */
+.label {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-snug);
+  color: var(--text-1);
+}
+
+.required {
+  margin-left: var(--space-1);
+  color: var(--danger);
+}
+
+/* ---------- Contenedor del campo ---------- */
+.control {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  box-sizing: border-box;
+  min-height: var(--touch-target-min);
+  padding: 0 var(--space-3);
+  background-color: var(--glass);
+  border: var(--border-width) solid var(--border-strong);
+  border-radius: var(--field-radius);
+  -webkit-backdrop-filter: var(--blur-md);
+  backdrop-filter: var(--blur-md);
+  box-shadow: var(--shadow-inset-top);
+  cursor: text;
+  transition:
+    border-color var(--transition-base),
+    box-shadow var(--transition-base),
+    background-color var(--transition-base);
+}
+
+/* Con un slot al final (por ejemplo, el botón de mostrar contraseña) se
+   reduce el relleno derecho para que el botón quede bien alineado. */
+.hasEnd {
+  padding-right: var(--space-1);
+}
+
+/* ---------- Hover ---------- */
+.control:hover:not(.disabled):not(.invalid):not(:focus-within) {
+  border-color: var(--text-2);
+}
+
+/* ---------- Foco ----------
+   El <input> no dibuja su propio contorno; lo dibuja el contenedor. */
+.control:focus-within {
+  border-color: var(--accent);
+  box-shadow:
+    0 0 0 3px var(--accent-soft),
+    0 0 20px -6px var(--accent-glow);
+}
+
+/* En modo de alto contraste de Windows se pierden sombras y colores de
+   borde, así que se asegura un contorno real. */
+@media (forced-colors: active) {
+  .control:focus-within {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+}
+
+/* ---------- Error ---------- */
+.invalid {
+  border-color: var(--danger);
+}
+
+.invalid:focus-within {
+  border-color: var(--danger);
+  box-shadow: 0 0 0 3px var(--danger-soft);
+}
+
+/* ---------- Deshabilitado ---------- */
+.disabled {
+  background-color: var(--glass-soft);
+  opacity: 0.55;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* ---------- El <input> ---------- */
+.input {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  padding: var(--space-3) 0;
+  background: transparent;
+  border: 0;
+  border-radius: calc(var(--field-radius) - 1px);
+  color: var(--text-1);
+  font-family: var(--font-sans);
+  /* 16 px como mínimo: por debajo, iOS Safari hace zoom al enfocar el campo. */
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+  caret-color: var(--accent);
+}
+
+/* Se anula el contorno global: lo sustituye el anillo de .control. */
+.input:focus-visible {
+  outline: none;
+  border-radius: calc(var(--field-radius) - 1px);
+}
+
+.input::placeholder {
+  color: var(--text-2);
+  opacity: 1;
+}
+
+.input:disabled {
+  cursor: not-allowed;
+}
+
+/* Autocompletado del navegador: evita el fondo amarillo o azul claro. */
+.input:-webkit-autofill,
+.input:-webkit-autofill:hover,
+.input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--text-1);
+  caret-color: var(--text-1);
+  box-shadow: 0 0 0 1000px var(--bg-2) inset;
+  transition: background-color 9999s ease-out 0s;
+}
+
+/* ---------- Iconos y slot final ---------- */
+.iconStart,
+.slotEnd {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  color: var(--text-2);
+  transition: color var(--transition-base);
+}
+
+.control:focus-within .iconStart {
+  color: var(--accent);
+}
+
+.invalid .iconStart {
+  color: var(--danger);
+}
+.invalid:focus-within .iconStart {
+  color: var(--danger);
+}
+
+/* ---------- Texto de ayuda y de error ---------- */
+.hint {
+  font-size: var(--text-xs);
+  line-height: var(--leading-snug);
+  color: var(--text-2);
+}
+
+.error {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  font-size: var(--text-xs);
+  line-height: var(--leading-snug);
+  color: var(--danger);
+}
+
+.errorIcon {
+  flex-shrink: 0;
+  margin-top: 1px;
+}

@@ -1,0 +1,278 @@
+/* ==========================================================================
+   CinematicBackground — fondo de bienvenida y login (solo CSS)
+   Estructura prevista (la construirá CinematicBackground.tsx):
+
+   <div .root aria-hidden>
+     <div .base />                       degradado azul noche
+     <div .glow />                       destello central de baja intensidad
+     <div .floor><div .plane><div .grid /></div></div>   rejilla en perspectiva
+     <div .beams> 5 × <span .beam /> </div>              haces de luz verticales
+     <video .video [.videoReady] />      opcional, solo si se aporta un video
+     <div .scrim />                      capa oscura que garantiza legibilidad
+   </div>
+
+   Reglas de diseño:
+   - Es decorativo: no recibe clics, foco ni selección de texto.
+   - Solo se animan transform y opacity (no provocan repintado de layout).
+   - Con prefers-reduced-motion no hay animación; la composición queda igual.
+   - Colores: únicamente azul y cian, a baja intensidad.
+   Usa los tokens de styles/tokens.css.
+   ========================================================================== */
+
+.root {
+  --cell: 64px; /* tamaño de celda de la rejilla */
+  --perspective: 520px;
+
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-background);
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  contain: paint;
+  background-color: var(--bg-0);
+}
+
+/* ---------- Base ---------- */
+.base {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(120% 75% at 50% 0%, var(--bg-2) 0%, transparent 62%),
+    linear-gradient(180deg, var(--bg-1) 0%, var(--bg-0) 72%);
+}
+
+/* ---------- Destello central ---------- */
+.glow {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 46%;
+  background: radial-gradient(
+    58% 42% at 50% 46%,
+    rgba(34, 211, 238, 0.24) 0%,
+    rgba(59, 130, 246, 0.11) 46%,
+    transparent 74%
+  );
+  animation: breathe var(--duration-ambient) ease-in-out infinite alternate;
+}
+
+/* ---------- Rejilla en perspectiva ----------
+   .floor fija el punto de fuga; .plane inclina el plano; .grid dibuja las
+   líneas y se desplaza exactamente una celda para que el bucle sea continuo. */
+.floor {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 40%;
+  bottom: 0;
+  overflow: hidden;
+  opacity: 0.8;
+  perspective: var(--perspective);
+  perspective-origin: 50% 0;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 30%, #000 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 30%, #000 100%);
+}
+
+.plane {
+  position: absolute;
+  left: -60%;
+  right: -60%;
+  bottom: 0;
+  height: 320%;
+  transform-origin: 50% 100%;
+  transform: rotateX(74deg);
+}
+
+.grid {
+  position: absolute;
+  top: calc(var(--cell) * -1);
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background-image:
+    linear-gradient(to right, rgba(34, 211, 238, 0.32) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(34, 211, 238, 0.32) 1px, transparent 1px);
+  background-size: var(--cell) var(--cell);
+  animation: advance calc(var(--duration-ambient) * 1.6) linear infinite;
+}
+
+/* ---------- Haces de luz verticales ---------- */
+.beams {
+  position: absolute;
+  inset: 0;
+}
+
+.beam {
+  --x: 50%;
+  --delay: 0s;
+
+  position: absolute;
+  top: 6%;
+  bottom: 24%;
+  left: var(--x);
+  width: 96px;
+  margin-left: -48px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(59, 130, 246, 0.09) 50%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 28%, #000 62%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 28%, #000 62%, transparent 100%);
+  opacity: 0.5;
+  animation: pulse calc(var(--duration-ambient) * 0.8) ease-in-out infinite alternate;
+  animation-delay: var(--delay);
+}
+
+/* Línea fina en el centro de cada haz */
+.beam::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(34, 211, 238, 0.28) 45%,
+    transparent 100%
+  );
+}
+
+.beam:nth-child(1) { --x: 9%;  --delay: -2s; }
+.beam:nth-child(2) { --x: 27%; --delay: -6s; }
+.beam:nth-child(3) { --x: 50%; --delay: -4s; }
+.beam:nth-child(4) { --x: 73%; --delay: -8s; }
+.beam:nth-child(5) { --x: 91%; --delay: -1s; }
+
+/* ---------- Video opcional ----------
+   Solo existirá en el DOM si se aporta un video. Empieza invisible y aparece
+   con un fundido cuando el navegador confirma que puede reproducirlo; hasta
+   entonces (o si falla) se ve el fondo CSS. */
+.video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 1200ms var(--ease-out);
+}
+
+.videoReady {
+  opacity: 1;
+}
+
+/* ---------- Capa oscura de legibilidad ----------
+   Va por encima de todo lo demás: oscurece los bordes y la parte baja y deja
+   la zona central con una atenuación suave para que el texto siempre se lea. */
+.scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      90% 72% at 50% 46%,
+      rgba(6, 11, 20, 0.26) 0%,
+      rgba(6, 11, 20, 0.56) 68%,
+      rgba(6, 11, 20, 0.88) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(6, 11, 20, 0.5) 0%,
+      transparent 24%,
+      transparent 74%,
+      rgba(6, 11, 20, 0.6) 100%
+    );
+}
+
+/* ---------- Animaciones (solo transform y opacity) ---------- */
+@keyframes breathe {
+  from {
+    opacity: 0.7;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes advance {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(var(--cell));
+  }
+}
+
+@keyframes pulse {
+  from {
+    opacity: 0.25;
+  }
+  to {
+    opacity: 0.85;
+  }
+}
+
+/* ---------- Pantallas pequeñas: menos capas, menos trabajo ---------- */
+@media (max-width: 639px) {
+  .root {
+    --cell: 48px;
+    --perspective: 420px;
+  }
+
+  .beams {
+    display: none;
+  }
+
+  .floor {
+    opacity: 0.35;
+  }
+
+  /* La rejilla queda quieta; solo respira el destello central. */
+  .grid {
+    animation: none;
+  }
+
+  .video {
+    display: none;
+  }
+}
+
+/* ---------- Movimiento reducido: composición estática ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .glow,
+  .grid,
+  .beam {
+    animation: none;
+  }
+
+  .beam {
+    opacity: 0.45;
+  }
+
+  .video {
+    display: none;
+  }
+}
+
+/* ---------- Mayor contraste solicitado por el usuario ---------- */
+@media (prefers-contrast: more) {
+  .floor {
+    opacity: 0.2;
+  }
+
+  .beams {
+    display: none;
+  }
+}
+
+/* ---------- Colores forzados (alto contraste de Windows) ---------- */
+@media (forced-colors: active) {
+  .root {
+    display: none;
+  }
+}
