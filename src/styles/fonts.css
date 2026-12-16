@@ -1,0 +1,15 @@
+/* ==========================================================================
+   NEXUM UNILAB — Fuentes (autoalojadas con Fontsource, sin CDN)
+   Cada import carga la fuente variable con el eje de peso (wght).
+   Los nombres de familia resultantes deben coincidir con tokens.css:
+     "Space Grotesk Variable" | "Inter Variable" | "JetBrains Mono Variable"
+   ========================================================================== */
+
+/* Títulos */
+@import "@fontsource-variable/space-grotesk";
+
+/* Texto e interfaz */
+@import "@fontsource-variable/inter";
+
+/* Códigos de equipo */
+@import "@fontsource-variable/jetbrains-mono";

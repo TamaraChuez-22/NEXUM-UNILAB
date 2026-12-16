@@ -1,0 +1,256 @@
+/* ==========================================================================
+   Estilos compartidos de las páginas con sesión (catálogo y solicitudes).
+   Los valores tras la coma en var(--token, valor) son respaldos.
+   ========================================================================== */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2rem);
+  font-weight: var(--weight-semibold);
+  color: var(--text-1);
+}
+
+.subtitle {
+  margin: var(--space-2) 0 0;
+  color: var(--text-2, #8fa3bf);
+  line-height: 1.5;
+}
+
+/* ---------- Paneles y formularios ---------- */
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  box-sizing: border-box;
+  max-width: 100%;
+  padding: var(--space-5, 1.25rem) var(--space-6);
+  background-color: var(--glass, rgba(17, 28, 46, 0.55));
+  border: 1px solid var(--border, rgba(120, 180, 255, 0.14));
+  border-radius: var(--radius-lg, 1rem);
+}
+
+.formNarrow {
+  max-width: 36rem;
+}
+
+.panelTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-lg, 1.125rem);
+  color: var(--text-1);
+}
+
+.formGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+}
+
+.formActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.helpText {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--text-2, #8fa3bf);
+}
+
+/* ---------- Filtros y campos de selección ---------- */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-4);
+}
+
+.selectField {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium, 500);
+  color: var(--text-1);
+}
+
+.select {
+  box-sizing: border-box;
+  min-height: var(--touch-target-min, 2.75rem);
+  padding: 0 var(--space-3);
+  font: inherit;
+  color: var(--text-1);
+  background-color: var(--bg-1, #0b1422);
+  border: 1px solid var(--border-strong, rgba(120, 180, 255, 0.3));
+  border-radius: var(--radius-md);
+}
+
+/* ---------- Mensajes ---------- */
+.alert {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--text-sm);
+  line-height: 1.45;
+  color: var(--text-1);
+  background-color: var(--danger-soft, rgba(248, 113, 113, 0.12));
+  border: 1px solid rgba(248, 113, 113, 0.35);
+  border-radius: var(--radius-md);
+}
+
+.alert svg {
+  flex-shrink: 0;
+  color: var(--danger, #f87171);
+}
+
+.success {
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--text-sm);
+  color: var(--text-1);
+  background-color: rgba(52, 211, 153, 0.12);
+  border: 1px solid rgba(52, 211, 153, 0.35);
+  border-radius: var(--radius-md);
+}
+
+.loading {
+  display: flex;
+  justify-content: center;
+  padding: var(--space-8);
+}
+
+.empty {
+  margin: 0;
+  padding: var(--space-8) var(--space-4);
+  text-align: center;
+  color: var(--text-2, #8fa3bf);
+}
+
+/* ---------- Tabla ---------- */
+.tableWrap {
+  overflow-x: auto;
+  background-color: var(--glass, rgba(17, 28, 46, 0.55));
+  border: 1px solid var(--border, rgba(120, 180, 255, 0.14));
+  border-radius: var(--radius-lg, 1rem);
+}
+
+.table {
+  width: 100%;
+  min-width: 40rem;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+
+.table th,
+.table td {
+  padding: var(--space-3) var(--space-4);
+  text-align: left;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--border, rgba(120, 180, 255, 0.14));
+}
+
+.table th {
+  font-weight: var(--weight-semibold);
+  color: var(--text-2, #8fa3bf);
+  white-space: nowrap;
+}
+
+.table td {
+  color: var(--text-1);
+}
+
+.table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.rowActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- Insignias de estado ---------- */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.15rem 0.65rem;
+  font-size: var(--text-xs, 0.75rem);
+  font-weight: var(--weight-semibold);
+  white-space: nowrap;
+  border: 1px solid transparent;
+  border-radius: 999px;
+}
+
+.badgeOk {
+  color: var(--ok, #34d399);
+  background-color: rgba(52, 211, 153, 0.12);
+  border-color: rgba(52, 211, 153, 0.35);
+}
+
+.badgeWarn {
+  color: var(--warn, #fbbf24);
+  background-color: rgba(251, 191, 36, 0.12);
+  border-color: rgba(251, 191, 36, 0.35);
+}
+
+.badgeDanger {
+  color: var(--danger, #f87171);
+  background-color: rgba(248, 113, 113, 0.12);
+  border-color: rgba(248, 113, 113, 0.35);
+}
+
+.badgeInfo {
+  color: var(--info, #60a5fa);
+  background-color: rgba(96, 165, 250, 0.12);
+  border-color: rgba(96, 165, 250, 0.35);
+}
+
+.badgeMuted {
+  color: var(--text-2, #8fa3bf);
+  background-color: rgba(143, 163, 191, 0.12);
+  border-color: rgba(143, 163, 191, 0.3);
+}
+
+@media (min-width: 768px) {
+  .formGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (forced-colors: active) {
+  .panel,
+  .tableWrap,
+  .alert,
+  .badge {
+    border: 1px solid CanvasText;
+  }
+}

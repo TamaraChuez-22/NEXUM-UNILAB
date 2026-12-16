@@ -1,0 +1,137 @@
+/* ==========================================================================
+   LoginPage — formulario de acceso (ruta pública)
+   El fondo lo dibuja PublicLayout. Los valores tras la coma en
+   var(--token, valor) son respaldos por si un token no existiera.
+   ========================================================================== */
+
+.page {
+  display: flex;
+  width: 100%;
+  justify-content: center;
+}
+
+/* ---------- Tarjeta de cristal ---------- */
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-6);
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 28rem;
+  padding: var(--space-8) var(--space-6);
+  background-color: var(--glass, rgba(17, 28, 46, 0.55));
+  border: var(--border-line, 1px solid rgba(120, 180, 255, 0.14));
+  border-radius: var(--radius-xl, 1.25rem);
+  box-shadow: var(--shadow-lg, 0 24px 60px rgba(0, 0, 0, 0.45));
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  animation: enter var(--duration-slow, 600ms) var(--ease-out, ease-out) both;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  text-align: center;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2rem);
+  font-weight: var(--weight-semibold);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--text-1);
+}
+
+.subtitle {
+  margin: 0;
+  font-size: var(--text-base, 1rem);
+  line-height: 1.5;
+  color: var(--text-2, #8fa3bf);
+}
+
+/* ---------- Formulario ---------- */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5, 1.25rem);
+}
+
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+/* ---------- Mensaje de error del servidor ---------- */
+.alert {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--text-sm);
+  line-height: 1.45;
+  color: var(--text-1);
+  background-color: var(--danger-soft, rgba(248, 113, 113, 0.12));
+  border: 1px solid rgba(248, 113, 113, 0.35);
+  border-radius: var(--radius-md);
+}
+
+.alertIcon {
+  flex-shrink: 0;
+  margin-top: 0.1em;
+  color: var(--danger, #f87171);
+}
+
+/* ---------- Acciones ---------- */
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+/* ---------- Entrada suave ---------- */
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- Tablet y escritorio ---------- */
+@media (min-width: 640px) {
+  .card {
+    padding: var(--space-10) var(--space-8);
+  }
+}
+
+/* ---------- Sin movimiento ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    animation: none;
+  }
+}
+
+/* ---------- Sin soporte de blur ---------- */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .card {
+    background-color: var(--bg-2);
+  }
+}
+
+/* ---------- Colores forzados (alto contraste de Windows) ---------- */
+@media (forced-colors: active) {
+  .card,
+  .alert {
+    border: 1px solid CanvasText;
+    background-color: Canvas;
+  }
+}

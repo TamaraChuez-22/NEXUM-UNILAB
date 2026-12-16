@@ -1,0 +1,99 @@
+/* ==========================================================================
+   PublicLayout — marco de las páginas públicas (bienvenida y login)
+   Estructura prevista (la construirá PublicLayout.tsx):
+
+   <div .layout>
+     <a .skipLink href="#contenido">Saltar al contenido</a>
+     <CinematicBackground />
+     <main .main id="contenido" tabindex="-1">
+       <Outlet />
+     </main>
+   </div>
+
+   No incluye encabezado, logo ni pie de página: cada página gestiona su
+   propia identidad visual. Usa los tokens de styles/tokens.css.
+   ========================================================================== */
+
+.layout {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  width: 100%;
+  min-height: 100vh; /* respaldo para navegadores sin dvh */
+  min-height: 100dvh;
+}
+
+/* ---------- Enlace "Saltar al contenido" ----------
+   Queda fuera de la pantalla hasta que recibe el foco del teclado. */
+.skipLink {
+  position: fixed;
+  top: var(--space-3);
+  left: var(--space-3);
+  z-index: var(--z-toast);
+  padding: var(--space-3) var(--space-4);
+  background-color: var(--bg-2);
+  color: var(--text-1);
+  border: var(--border-line-strong);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  text-decoration: none;
+  transform: translateY(-250%);
+  transition: transform var(--transition-base);
+}
+
+.skipLink:focus {
+  transform: translateY(0);
+  border-color: var(--accent);
+  box-shadow: var(--shadow-md), var(--shadow-glow);
+}
+
+/* ---------- Contenido principal ----------
+   Centra lo que pongan las páginas, en horizontal y en vertical. Si el
+   contenido es más alto que la pantalla, la página crece y se desplaza con
+   normalidad.
+   env(safe-area-inset-*) protege contra muescas y barras del sistema, pero
+   devuelve 0 salvo que index.html declare viewport-fit=cover; por eso cada
+   lado usa max() con un margen mínimo propio. */
+.main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--content-max-width);
+  margin-inline: auto;
+  padding-top: max(var(--space-6), env(safe-area-inset-top));
+  padding-right: max(var(--space-4), env(safe-area-inset-right));
+  padding-bottom: max(var(--space-6), env(safe-area-inset-bottom));
+  padding-left: max(var(--space-4), env(safe-area-inset-left));
+}
+
+/* Es un destino de salto, no un control: no necesita contorno de foco. */
+.main:focus {
+  outline: none;
+}
+
+/* ---------- Tablet ---------- */
+@media (min-width: 640px) {
+  .main {
+    padding-top: max(var(--space-8), env(safe-area-inset-top));
+    padding-right: max(var(--space-6), env(safe-area-inset-right));
+    padding-bottom: max(var(--space-8), env(safe-area-inset-bottom));
+    padding-left: max(var(--space-6), env(safe-area-inset-left));
+  }
+}
+
+/* ---------- Escritorio ---------- */
+@media (min-width: 1024px) {
+  .main {
+    padding-top: max(var(--space-10), env(safe-area-inset-top));
+    padding-right: max(var(--space-8), env(safe-area-inset-right));
+    padding-bottom: max(var(--space-10), env(safe-area-inset-bottom));
+    padding-left: max(var(--space-8), env(safe-area-inset-left));
+  }
+}
