@@ -124,6 +124,14 @@ Para ejecutar las pruebas del backend, desde `backend`:
 
 <div align="center">
 
+## Uso responsable de herramientas de inteligencia artificial
+
+Durante el desarrollo de **NEXUM UNILAB** se utilizaron herramientas de inteligencia artificial, como ChatGPT y Claude, como apoyo para la planificación, consulta de conceptos técnicos, revisión de código, resolución de errores y elaboración de documentación.
+
+Su uso no sustituyó el trabajo del equipo ni la toma de decisiones técnicas. Las sugerencias generadas fueron revisadas y contrastadas por los integrantes mediante el análisis del código, la ejecución de pruebas y la comprobación del funcionamiento de la aplicación.
+
+Esta experiencia complementó los aprendizajes de la **Unidad 5**, especialmente en el diseño e integración de aplicaciones, desarrollo frontend y backend, gestión de bases de datos, autenticación, autorización y aplicación de buenas prácticas de seguridad. Se reconoce la IA como una herramienta de apoyo que requiere criterio, responsabilidad y verificación humana.
+
 ### NEXUM UNILAB
 
 **Tecnología al servicio de una mejor gestión.**
